@@ -1,24 +1,41 @@
 name: CI
-on: [push, pull_request]
-env:
-  CLICOLOR_FORCE: 1
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  ci:
-    name: CI
+  test:
+    name: Node ${{ matrix.node }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      matrix:
+        node: [20, 22, 24]
     steps:
-    - name: Checkout
-      uses: actions/checkout@v2
-    - name: Install Chrome
-      uses: browser-actions/setup-chrome@latest
-    - name: Install Dependencies
-      run: npm install
-    - name: Run CI
-      run: npm test
-    - name: Coveralls
-      uses: coverallsapp/github-action@master
-      with:
-        github-token: ${{ secrets.GITHUB_TOKEN }}
-        path-to-lcov: './coverage/lcov.info'
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run docs:check
+      - run: npm run jstest
+      - run: npm run audit
+      - run: npm run pack:check
+      - name: Coveralls
+        if: matrix.node == 22
+        uses: coverallsapp/github-action@v2.3.8
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          file: coverage/lcov.info

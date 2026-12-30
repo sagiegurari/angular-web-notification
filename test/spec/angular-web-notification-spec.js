@@ -1,5 +1,3 @@
-/*global assert: false, inject: false */
-
 describe('angular-web-notification', function () {
     'use strict';
 
@@ -60,12 +58,16 @@ describe('angular-web-notification', function () {
                         });
                     });
 
-                    webNotification.showNotification('Example Notification', {
-                        body: 'Notification Text...',
-                        icon: 'my-icon.ico'
-                    }, function onShow(error, hide) {
-                        validShowValidation(error, hide, done);
-                    });
+                    webNotification.showNotification(
+                        'Example Notification',
+                        {
+                            body: 'Notification Text...',
+                            icon: 'my-icon.ico'
+                        },
+                        function onShow(error, hide) {
+                            validShowValidation(error, hide, done);
+                        }
+                    );
                 });
             });
 
@@ -83,13 +85,17 @@ describe('angular-web-notification', function () {
                         });
                     });
 
-                    webNotification.showNotification('Example Notification', {
-                        body: 'Notification Text...',
-                        icon: 'my-icon.ico',
-                        autoClose: 600
-                    }, function onShow(error, hide) {
-                        validShowValidation(error, hide, done);
-                    });
+                    webNotification.showNotification(
+                        'Example Notification',
+                        {
+                            body: 'Notification Text...',
+                            icon: 'my-icon.ico',
+                            autoClose: 600
+                        },
+                        function onShow(error, hide) {
+                            validShowValidation(error, hide, done);
+                        }
+                    );
                 });
             });
 
@@ -98,25 +104,33 @@ describe('angular-web-notification', function () {
                     webNotification.allowRequest = true;
                     assert.isTrue(webNotification.lib.MOCK_NOTIFY);
 
-                    window.Notification.setNotAllowed(function (title, options) {
-                        assert.equal(title, 'first time');
-                        assert.deepEqual(options, {
-                            icon: '/favicon.ico'
-                        });
-                    });
-
-                    window.Notification.onceRequestPermission(function () {
-                        window.Notification.setAllowed(function (title, options) {
+                    window.Notification.setNotAllowed(
+                        function (title, options) {
                             assert.equal(title, 'first time');
                             assert.deepEqual(options, {
                                 icon: '/favicon.ico'
                             });
-                        });
+                        }
+                    );
+
+                    window.Notification.onceRequestPermission(function () {
+                        window.Notification.setAllowed(
+                            function (title, options) {
+                                assert.equal(title, 'first time');
+                                assert.deepEqual(options, {
+                                    icon: '/favicon.ico'
+                                });
+                            }
+                        );
                     });
 
-                    webNotification.showNotification('first time', {}, function onShow(error, hide) {
-                        validShowValidation(error, hide, done);
-                    });
+                    webNotification.showNotification(
+                        'first time',
+                        {},
+                        function onShow(error, hide) {
+                            validShowValidation(error, hide, done);
+                        }
+                    );
                 });
             });
         });
@@ -129,9 +143,13 @@ describe('angular-web-notification', function () {
 
                     window.Notification.setNotAllowed();
 
-                    webNotification.showNotification('not allowed', {}, function onShow(error, hide) {
-                        errorValidation(error, hide, done);
-                    });
+                    webNotification.showNotification(
+                        'not allowed',
+                        {},
+                        function onShow(error, hide) {
+                            errorValidation(error, hide, done);
+                        }
+                    );
                 });
             });
 
@@ -142,9 +160,13 @@ describe('angular-web-notification', function () {
                     window.Notification.setNotAllowed();
                     webNotification.allowRequest = false;
 
-                    webNotification.showNotification('no allowRequest', {}, function onShow(error, hide) {
-                        errorValidation(error, hide, done);
-                    });
+                    webNotification.showNotification(
+                        'no allowRequest',
+                        {},
+                        function onShow(error, hide) {
+                            errorValidation(error, hide, done);
+                        }
+                    );
                 });
             });
         });
