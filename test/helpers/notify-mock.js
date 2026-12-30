@@ -37,9 +37,11 @@ window.Notification = (function Notification() {
     };
 
     Lib.setValidationNotification = function (validateNotification) {
-        Lib.validateNotification = validateNotification || function noop() {
-            return undefined;
-        };
+        Lib.validateNotification =
+            validateNotification ||
+            function noop() {
+                return undefined;
+            };
     };
 
     Lib.setAllowed = function (validateNotification) {
@@ -57,4 +59,4 @@ window.Notification = (function Notification() {
     };
 
     return Lib;
-}());
+})();

@@ -18,13 +18,17 @@
 ## Overview
 The angular-web-notification is an angular service wrapper for the web notifications API.
 
-It is using the [simple-web-notification](https://github.com/sagiegurari/simple-web-notification) library which provides a simple and easy notification API which works across browsers and provides automatic permission handling.
+It uses the [simple-web-notification](https://github.com/sagiegurari/simple-web-notification) library, which provides a simple notification API with automatic permission handling.
 
 See [W3 Specification](https://dvcs.w3.org/hg/notifications/raw-file/tip/Overview.html) and [simple-web-notification](https://github.com/sagiegurari/simple-web-notification) for more information.
 
 ### Angular 2 and Up
-For angular 2 and above, it is recommanded to use the  [simple-web-notification](https://github.com/sagiegurari/simple-web-notification) library directly.<br>
-It provides the same API and it is not dependend on angular.
+For Angular 2 and above, use the [simple-web-notification](https://github.com/sagiegurari/simple-web-notification) library directly. It provides the same API and does not depend on Angular.
+
+### Supported versions and security
+This package supports AngularJS 1.8.x and is tested with AngularJS 1.8.3. AngularJS is end-of-life; it is an optional peer dependency supplied by the consuming application and is used here as a development dependency only for tests. The package does not bundle AngularJS. `npm audit --omit=dev` checks production dependencies; full development audits report known, unpatched AngularJS advisories because the final AngularJS release is used in tests. Angular 2+ users should use `simple-web-notification` directly.
+
+Node.js `^20.19.0 || ^22.13.0 || >=24.0.0` is required for development, tests, and publishing. The browser library itself does not require Node.js.
 
 ## Demo
 [Live Demo](https://sagiegurari.github.io/angular-web-notification/)
@@ -130,17 +134,11 @@ Run npm install in your project as follows:
 npm install --save angular-web-notification
 ```
 
-Or if you are using bower, you can install it as follows:
-
-```sh
-bower install angular-web-notification --save
-```
-
 <a name="limitations"></a>
 ## Limitations
 The web notifications API is not fully supported in all browsers.
 
-Please see [supported browser versions](http://caniuse.com/#feat=notifications) for more information on the official spec support.
+Please see [supported browser versions](https://caniuse.com/#feat=notifications) for more information on the official spec support.
 
 ## API Documentation
 See full docs at: [API Docs](docs/api.md)
@@ -153,6 +151,7 @@ See [contributing guide](.github/CONTRIBUTING.md)
 
 | Date        | Version | Description |
 | ----------- | ------- | ----------- |
+| 2026-12-30  | v3.0.0  | Modernize tooling, browser tests, security checks, and publishing |
 | 2020-05-13  | v2.0.1  | Revert bower.json deletion but not use it in CI build |
 | 2020-05-11  | v2.0.0  | Migrate to github actions, upgrade minimal node version and remove bower |
 | 2019-02-08  | v1.2.31 | Maintenance |

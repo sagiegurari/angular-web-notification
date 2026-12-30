@@ -13,7 +13,10 @@
 (function initWebNotification(webNotificationAPI) {
     'use strict';
 
-    const webNotification = window.angular.module('angular-web-notification', []);
+    const webNotification = window.angular.module(
+        'angular-web-notification',
+        []
+    );
 
     /**
      * @ngdoc service
@@ -103,4 +106,4 @@
             return webNotificationAPI;
         }
     });
-}(window.webNotification));
+})(window.webNotification);

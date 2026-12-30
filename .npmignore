@@ -1,9 +1,0 @@
-target
-.temp
-.nyc_output
-.config
-coverage
-bower_components
-.github
-test
-example
