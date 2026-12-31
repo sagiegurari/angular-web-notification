@@ -36,9 +36,7 @@ try {
     );
 
     for (const script of [
-        'chai/chai.js',
         'sinon/pkg/sinon.js',
-        'sinon-chai/lib/sinon-chai.js',
         'angular/angular.js',
         'angular-mocks/angular-mocks.js',
         'test/helpers/notify-mock.js',
@@ -50,7 +48,14 @@ try {
         await page.addScriptTag({ path: scriptPath });
     }
 
-    await page.evaluate(() => (window.assert = window.chai.assert));
+    const chaiSource = readFileSync(
+        resolve(root, 'node_modules/chai/index.js'),
+        'utf8'
+    );
+    await page.addScriptTag({
+        content: `${chaiSource}\nwindow.assert = assert;`,
+        type: 'module'
+    });
 
     const sourcePath = resolve(root, 'angular-web-notification.js');
     const instrumenter = createInstrumenter({
