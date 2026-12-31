@@ -28,7 +28,7 @@ For Angular 2 and above, use the [simple-web-notification](https://github.com/sa
 ### Supported versions and security
 This package supports AngularJS 1.8.x and is tested with AngularJS 1.8.3. AngularJS is end-of-life; it is an optional peer dependency supplied by the consuming application and is used here as a development dependency only for tests. The package does not bundle AngularJS. `npm audit --omit=dev` checks production dependencies; full development audits report known, unpatched AngularJS advisories because the final AngularJS release is used in tests. Angular 2+ users should use `simple-web-notification` directly.
 
-Node.js `^20.19.0 || ^22.13.0 || >=24.0.0` is required for development, tests, and publishing. The browser library itself does not require Node.js.
+Node.js >=22 is required for development, tests, and publishing. The browser library itself does not require Node.js.
 
 ## Demo
 [Live Demo](https://sagiegurari.github.io/angular-web-notification/)
